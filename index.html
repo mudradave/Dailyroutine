@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quest Day – Daily Routine Game</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1b1535;--card:#2a2150;--ink:#f4f0ff;--mut:#a99fd6;--acc:#ffd23f;--ok:#3ddc97;--bad:#ff5d73;--line:#3d3270;--pk:#ff7ad9;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f3eeff;--card:#fff;--ink:#2a2150;--mut:#6b5fa0;--acc:#d69a00;--ok:#12a36b;--bad:#e03450;--line:#d9ccff;--pk:#d6339e}}
+:root[data-theme="light"]{--bg:#f3eeff;--card:#fff;--ink:#2a2150;--mut:#6b5fa0;--acc:#d69a00;--ok:#12a36b;--bad:#e03450;--line:#d9ccff;--pk:#d6339e}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.px{font-family:'Press Start 2P',ui-monospace,monospace;line-height:1.5}
+.wrap{max-width:660px;margin:0 auto;padding:14px}
+h1{font-size:15px;margin:4px 0 10px;color:var(--acc)}
+.box3{display:grid;grid-template-columns:1fr 70px 96px;gap:8px;margin-bottom:10px}
+.in,input,button{font:inherit}
+input[type=time],input[type=text],input[type=number]{padding:10px;border-radius:10px;border:3px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;min-width:0;width:100%}
+.alm{border:3px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer;font-size:9px;padding:6px}
+.alm.on{border-color:var(--ok);color:var(--ok)}.alm.off{border-color:var(--bad);color:var(--bad)}
+.date{display:grid;grid-template-columns:150px 1fr;gap:8px;margin-bottom:10px}
+.dt{background:var(--card);border:3px solid var(--line);border-radius:10px;padding:10px;text-align:center;font-size:11px;color:var(--acc)}
+.dt small{display:block;font-size:8px;color:var(--mut);margin-top:6px}
+.qt{background:var(--card);border:3px dashed var(--pk);border-radius:10px;padding:10px 12px;font-size:14px;font-style:italic;cursor:pointer;display:flex;align-items:center}
+.hud{background:var(--card);border:3px solid var(--line);border-radius:14px;padding:12px;display:grid;grid-template-columns:70px repeat(3,1fr);gap:6px;text-align:center;align-items:center}
+.mas{font-size:44px;cursor:pointer;user-select:none;transition:transform .2s}.mas:active{transform:scale(1.3) rotate(-10deg)}
+.hud b{display:block;font-size:13px;margin-top:6px}.hud small{font-size:8px;color:var(--mut)}
+.rank{text-align:center;font-size:9px;color:var(--pk);margin:8px 0 0}
+.bar{height:16px;background:var(--line);border-radius:10px;overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pk),var(--acc),var(--ok));transition:width .5s}
+.tabs{display:flex;gap:8px;margin:12px 0}
+.tabs button{flex:1;padding:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font-size:9px;cursor:pointer}
+.tabs button.on{background:var(--acc);color:#2a2150;border-color:var(--acc)}
+.hol{width:100%;padding:10px;border-radius:10px;border:3px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:9px;margin-bottom:10px}
+.hol.on{border-color:var(--pk);background:var(--pk);color:#fff}
+.task{display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px}
+.task.done{border-color:var(--ok);opacity:.7}.task.done .t{text-decoration:line-through}
+.task.now{border-color:var(--acc);box-shadow:0 0 0 3px rgba(255,210,63,.3)}
+.task.late{border-color:var(--bad);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 4px rgba(255,93,115,.35)}}
+.tm{font-size:8px;color:var(--acc);min-width:84px;line-height:1.8}
+.t{flex:1;word-break:break-word}.t small{display:block;color:var(--mut)}
+.chk{width:38px;height:38px;border-radius:10px;border:3px solid var(--ok);background:transparent;color:var(--ok);font-size:20px;cursor:pointer}
+.task.done .chk{background:var(--ok);color:#fff}
+.x{background:none;border:0;color:var(--mut);cursor:pointer;font-size:18px}
+form{display:grid;grid-template-columns:1fr 1fr 80px;gap:8px;background:var(--card);border:2px dashed var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
+form .w{grid-column:1/-1}.row{grid-column:1/-1;display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.go{padding:10px 16px;border:0;border-radius:10px;background:var(--acc);color:#2a2150;font-size:10px;cursor:pointer;margin-left:auto}
+.day{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pos{color:var(--ok)}.neg{color:var(--bad)}.mut{color:var(--mut);font-size:13px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal.on{display:flex}.mb{background:var(--card);border:4px solid var(--bad);border-radius:16px;padding:20px;max-width:360px;text-align:center;animation:shake .4s 3}
+@keyframes shake{25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}}
+.mb h2{font-size:12px;color:var(--bad)}.mb .btns{display:flex;gap:8px;justify-content:center;margin-top:14px}
+.mb button{padding:10px 14px;border:0;border-radius:10px;cursor:pointer;font-size:10px}
+.fx{position:fixed;pointer-events:none;z-index:60;font-size:22px;animation:fly 1.2s forwards}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(360deg);opacity:0}}
+</style></head>
+<body><div class="wrap">
+<h1 class="px">⚔ QUEST DAY</h1>
+<div class="box3"><input type="text" id="nm" placeholder="👤 Your name" maxlength="20"><input type="number" id="ag" placeholder="Age" min="1" max="120"><button class="alm px on" id="alm">⏰ ALARM ON</button></div>
+<div class="date"><div class="dt px"><span id="dd"></span><small id="wd"></small></div><div class="qt" id="qt" title="Tap for a new quote"></div></div>
+<div class="hud px"><div class="mas" id="mas">😴</div><div><small>LEVEL</small><b id="lvl">1</b></div><div><small>TOTAL XP</small><b id="tot">0</b></div><div><small>🔥 STREAK</small><b id="stk">0</b></div></div>
+<div class="rank px" id="rank"></div>
+<div class="bar"><i id="fill"></i></div>
+<div class="mut" id="prog" style="text-align:center"></div>
+<div class="tabs px"><button id="tabT" class="on">TODAY</button><button id="tabH">HISTORY</button></div>
+<section id="vT">
+<button class="hol px" id="hol">🏖️ HOLIDAY MODE: OFF</button>
+<form id="f"><input type="time" id="fs" required title="Start"><input type="time" id="fe" required title="End"><input type="number" id="fp" value="10" min="1" max="100" title="Points">
+<input class="w" type="text" id="fn" placeholder="Quest (e.g. Morning workout 💪)" maxlength="60" required>
+<input class="w" type="text" id="fh" placeholder="If holiday, do this instead (optional, e.g. Listen to music 🎧)" maxlength="60">
+<div class="row"><label><input type="checkbox" id="fr" checked> Repeat daily</label><label><input type="checkbox" id="fk"> Skip on holiday</label><button class="go px">+ ADD</button></div></form>
+<div id="list"></div>
+<p class="mut">Finish a quest = +points. Miss it = −points (scored at midnight). Clear the whole day = +20 bonus 🏆</p>
+</section>
+<section id="vH" hidden><div id="hist"></div></section>
+</div>
+<div class="modal" id="m"><div class="mb"><h2 class="px" id="mh">⏰ QUEST TIME!</h2><p id="mt" style="font-size:16px"></p><div class="btns"><button id="md" style="background:var(--ok);color:#fff" class="px">DONE ✓</button><button id="ms" style="background:var(--line);color:var(--ink)" class="px">LATER 5m</button></div></div></div>
+<script>
+const KEY='questday_v2';
+let S={routine:[],days:{},alarm:true,name:'',age:'',qi:null};
+try{const r=localStorage.getItem(KEY)||localStorage.getItem('questday_v1');if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const nz=t=>{if(!t.start){t.start=t.end=t.time}return t};
+S.routine.forEach(nz);Object.values(S.days).forEach(d=>d.tasks.forEach(nz));
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,'0'),uid=()=>Math.random().toString(36).slice(2,9);
+const dkey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const fmt=t=>{const[h,m]=t.split(':').map(Number);return((h+11)%12+1)+':'+pad(m)+(h<12?' AM':' PM')};
+const Q=["Small steps every day build giant dreams. 🌱","You’re one routine away from a better life! 🚀","Today is your day to shine. ☀️","Discipline is the bridge to your goals. 🌉","Done is better than perfect. ✅","Level up a little every single day. 🎮","Your future self is cheering for you! 📣","Make today so good yesterday gets jealous. 😎","Smile, breathe, and start the next quest. 😊","Energy flows where focus goes. ⚡","Be proud of every tiny win. 🏅","You’ve got this, champion! 🏆"];
+const RANKS=["🐣 Rookie","🧭 Explorer","🛡️ Warrior","🧙 Wizard","🦸 Hero","👑 Legend"];
+let today='',snooze={},startSeen={},current=null,qIdx=0;
+const active=d=>d.tasks.filter(t=>!(d.holiday&&t.skip));
+const ttl=(d,t)=>d.holiday&&t.hol?t.hol:t.title;
+function dayScore(d){const a=active(d),dn=a.filter(t=>t.done),ms=a.filter(t=>!t.done);
+  return dn.reduce((s,t)=>s+t.pts,0)-ms.reduce((s,t)=>s+t.pts,0)+(a.length&&!ms.length?20:0)}
+function ensureToday(){today=dkey(new Date());
+  if(!S.days[today])S.days[today]={tasks:S.routine.map(r=>({id:uid(),rid:r.id,start:r.start,end:r.end,title:r.title,hol:r.hol||'',skip:!!r.skip,pts:r.pts,done:false})),final:false,holiday:false};
+  for(const k in S.days)if(k<today&&!S.days[k].final){S.days[k].final=true;S.days[k].score=dayScore(S.days[k])}
+  save()}
+const total=()=>Object.values(S.days).filter(d=>d.final).reduce((a,d)=>a+d.score,0);
+function streak(){let n=0;for(const k of Object.keys(S.days).filter(k=>S.days[k].final).sort().reverse()){if(S.days[k].score>0)n++;else break}return n}
+
+function render(){
+  const d=S.days[today],a=active(d).sort((x,y)=>x.start.localeCompare(y.start));
+  const now=new Date(),nm=pad(now.getHours())+':'+pad(now.getMinutes());
+  const dn=a.filter(t=>t.done).length,all=a.length&&dn===a.length;
+  const tdy=a.filter(t=>t.done).reduce((s,t)=>s+t.pts,0)+(all?20:0),tot=total(),xp=Math.max(0,tot+tdy);
+  const lv=Math.floor(xp/100)+1;
+  $('dd').textContent=pad(now.getDate())+' / '+pad(now.getMonth()+1)+' / '+String(now.getFullYear()).slice(2);
+  $('wd').textContent=now.toLocaleDateString('en-GB',{weekday:'long'}).toUpperCase();
+  $('lvl').textContent=lv;$('tot').textContent=tot+(tdy?' ('+(tdy>0?'+':'')+tdy+')':'');$('stk').textContent=streak();
+  $('rank').textContent=RANKS[Math.min(RANKS.length-1,Math.floor((lv-1)/3))]+(S.name?' '+S.name.toUpperCase():'');
+  const p=a.length?dn/a.length:0;$('fill').style.width=p*100+'%';
+  $('mas').textContent=!a.length?'😴':p===0?'🥱':p<.5?'🙂':p<1?'😎':'🤩';
+  $('prog').textContent=a.length?dn+' / '+a.length+' quests complete'+(all?' 🏆 +20 bonus!':''):'No quests yet – add your first one!';
+  $('alm').textContent=S.alarm?'⏰ ALARM ON':'🔕 ALARM OFF';$('alm').className='alm px '+(S.alarm?'on':'off');
+  $('hol').textContent='🏖️ HOLIDAY MODE: '+(d.holiday?'ON':'OFF');$('hol').classList.toggle('on',!!d.holiday);
+  $('qt').textContent=Q[qIdx];
+  const L=$('list');L.textContent='';
+  a.forEach(t=>{const e=document.createElement('div');
+    e.className='task'+(t.done?' done':'')+(!t.done&&t.end<=nm?' late':'')+(!t.done&&t.start<=nm&&nm<t.end?' now':'');
+    const tm=document.createElement('span');tm.className='tm px';tm.textContent=fmt(t.start)+(t.end!==t.start?' → '+fmt(t.end):'');
+    const tt=document.createElement('span');tt.className='t';tt.textContent=ttl(d,t);
+    const sm=document.createElement('small');sm.textContent=t.pts+' pts'+(!t.done&&t.start<=nm&&nm<t.end?' · ▶ NOW':'');tt.append(sm);
+    const c=document.createElement('button');c.className='chk';c.textContent=t.done?'✓':'';c.onclick=ev=>toggle(t.id,ev);
+    const x=document.createElement('button');x.className='x';x.textContent='✕';x.onclick=()=>del(t);
+    e.append(tm,tt,c,x);L.append(e)});
+  const H=$('hist');H.textContent='';
+  const ks=Object.keys(S.days).filter(k=>S.days[k].final).sort().reverse();
+  if(!ks.length)H.innerHTML='<p class="mut">No past days yet. Finish today and come back tomorrow!</p>';
+  ks.forEach(k=>{const dd=S.days[k],ac=active(dd),n=ac.filter(t=>t.done).length;
+    const e=document.createElement('div');e.className='day';
+    const A=document.createElement('div');A.innerHTML='<b></b><div class="mut"></div>';
+    A.firstChild.textContent=new Date(k+'T00:00').toDateString()+(dd.holiday?' 🏖️':'');
+    A.lastChild.textContent=n+' / '+ac.length+' done'+(n===ac.length&&n?' 🏆':'');
+    const s=document.createElement('b');s.className='px '+(dd.score>=0?'pos':'neg');s.textContent=(dd.score>=0?'+':'')+dd.score;
+    e.append(A,s);H.append(e)})}
+
+function boom(ev,n,chars){const x=ev?ev.clientX:innerWidth/2,y=ev?ev.clientY:innerHeight/2;
+  for(let i=0;i<n;i++){const s=document.createElement('span');s.className='fx';s.textContent=chars[i%chars.length];
+    s.style.left=x+'px';s.style.top=y+'px';s.style.setProperty('--dx',(Math.random()*300-150)+'px');s.style.setProperty('--dy',(Math.random()*-240-20)+'px');
+    document.body.append(s);setTimeout(()=>s.remove(),1200)}}
+function toggle(id,ev){const d=S.days[today],t=d.tasks.find(x=>x.id===id);t.done=!t.done;
+  if(t.done){boom(ev,6,['⭐','✨','+'+t.pts]);beep(880,.1);setTimeout(()=>beep(1175,.15),110);
+    const a=active(d);if(a.every(x=>x.done)){setTimeout(()=>{boom(null,30,['🎉','🏆','🎊','⭐','🔥']);[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.2),i*150))},300)}}
+  save();render()}
+function del(t){const d=S.days[today];d.tasks=d.tasks.filter(x=>x.id!==t.id);
+  if(t.rid&&confirm('Also remove from your daily routine (future days)?'))S.routine=S.routine.filter(r=>r.id!==t.rid);save();render()}
+
+$('f').onsubmit=e=>{e.preventDefault();
+  const start=$('fs').value,end=$('fe').value,title=$('fn').value.trim(),hol=$('fh').value.trim(),skip=$('fk').checked,pts=Math.max(1,Math.min(100,+$('fp').value||10));
+  if(end<start){alert('End time must be after the start time.');return}
+  const t={id:uid(),start,end,title,hol,skip,pts,done:false};
+  if($('fr').checked){const r={id:uid(),start,end,title,hol,skip,pts};S.routine.push(r);t.rid=r.id}
+  S.days[today].tasks.push(t);save();$('fn').value='';$('fh').value='';render()};
+$('tabT').onclick=()=>tab(true);$('tabH').onclick=()=>tab(false);
+function tab(t){$('vT').hidden=!t;$('vH').hidden=t;$('tabT').classList.toggle('on',t);$('tabH').classList.toggle('on',!t)}
+$('nm').value=S.name;$('ag').value=S.age;
+$('nm').oninput=()=>{S.name=$('nm').value;save();render()};$('ag').oninput=()=>{S.age=$('ag').value;save()};
+$('alm').onclick=()=>{S.alarm=!S.alarm;save();render();beep(700,.1);
+  if(S.alarm){try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission()}catch(e){}}};
+$('hol').onclick=()=>{const d=S.days[today];d.holiday=!d.holiday;save();render();boom(null,8,d.holiday?['🏖️','🎧','😴']:['📚','💪','⏰'])};
+$('qt').onclick=()=>{qIdx=(qIdx+1)%Q.length;render()};
+$('mas').onclick=e=>boom(e,6,['❤️','✨','⭐']);
+
+let ac;function beep(f,d){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();
+  o.frequency.value=f;o.type='square';g.gain.value=.07;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+function alarm(t,kind){current=t;const d=S.days[today];
+  $('mh').textContent=kind==='start'?'🚀 QUEST STARTS!':'⌛ TIME’S UP! DONE?';
+  $('mt').textContent=fmt(t.start)+' – '+ttl(d,t);$('m').classList.add('on');
+  [0,300,600].forEach((ms,i)=>setTimeout(()=>beep(i%2?660:990,.2),ms));
+  try{if(navigator.vibrate)navigator.vibrate([200,100,200])}catch(e){}
+  try{if('Notification' in window&&Notification.permission==='granted')new Notification((kind==='start'?'Start: ':'Did you finish: ')+ttl(d,t))}catch(e){}}
+$('md').onclick=e=>{if(current)toggle(current.id,e);$('m').classList.remove('on');current=null};
+$('ms').onclick=()=>{if(current)snooze[current.id]=Date.now()+300000;$('m').classList.remove('on');current=null};
+
+function tick(){
+  if(dkey(new Date())!==today){ensureToday();render();return}
+  if(S.alarm&&!current){const d=S.days[today],now=new Date(),nm=pad(now.getHours())+':'+pad(now.getMinutes());
+    for(const t of active(d).filter(t=>!t.done).sort((x,y)=>x.start.localeCompare(y.start))){
+      if(t.end<=nm){if((snooze[t.id]||0)<Date.now()){snooze[t.id]=Date.now()+300000;alarm(t,'end');break}}
+      else if(t.start<=nm&&!startSeen[t.id]){startSeen[t.id]=1;alarm(t,'start');break}}}
+  render()}
+qIdx=Math.floor(Date.now()/864e5)%Q.length;
+ensureToday();render();setInterval(tick,15000);setTimeout(tick,1500);
+</script></body></html>
